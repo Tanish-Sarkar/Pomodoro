@@ -1,17 +1,131 @@
-# Little Pomodoro
+<div align="center">
+  <img src="docs/images/banner.png" alt="Pixel-art woodland cottage glowing at dusk" width="100%">
 
-Open a new Command Prompt or PowerShell window and run `start pomodoro` (also `start podomoro`) for a focus session, or `start timer` for a countdown. These commands start the countdown immediately. The project folder is registered in your user PATH. You can also run `Pomodoro.bat` to open a paused focus timer. The launchers use the project's Python 3.13 virtual environment in `.venv` when available, with system Python as a fallback. Tkinter is required.
+  # Little Pomodoro
 
-The small timer starts at the bottom right. Drag it to move it, click it to open the illustrated panel, or click its X to quit. Click the timer in the center of the panel or the top-right minus to return to the small view. Right-click the small widget for start, pause and quit commands.
+  **A small focus timer for a little more breathing room.**
 
-Use the panel controls to switch modes, start, pause and reset. SET opens settings inside the panel. Enter durations in whole minutes and click Save Settings. Saving resets the current timer. LOG shows completed sessions. Pomodoro alternates between focus and break automatically. Settings and history are stored in `.little_pomodoro.json` in your home folder. Illustrations change every minute with a short fade.
+  A quiet, always-on-top desktop companion with configurable focus sessions,<br>
+  a simple countdown and cozy illustrated scenery.
 
-## Download the app
+  [Download the latest release](https://github.com/Tanish-Sarkar/Pomodoro/releases/latest) · [Explore the source](app.py) · [Report an issue](https://github.com/Tanish-Sarkar/Pomodoro/issues)
 
-Open the repository's Releases page and download the package for your system. Windows includes an EXE, Linux includes a standalone executable for x86-64, and macOS includes an app for Apple Silicon. Extract the archive before opening it. On Linux, make the executable runnable with `chmod +x LittlePomodoro` if necessary. These packages are unsigned, so your operating system may ask you to confirm that you trust the app.
+  Windows x64 · Linux x64 · macOS Apple Silicon
+</div>
 
-The build workflow also provides downloadable artifacts for each successful run under the repository's Actions tab. The Linux build targets x86-64 systems with a desktop environment and X11 support. On Linux and macOS the compact window has a rectangular background.
+---
 
-## Build locally
+## A little space to focus
 
-Install Python 3.13 with Tkinter and run `python -m pip install pyinstaller==6.17.0`. Run `python -m PyInstaller --noconfirm --clean --windowed --name LittlePomodoro --add-data "assets:assets" app.py`. Build separately on each target operating system. The resulting application is in `dist`.
+Little Pomodoro stays out of the way while you work. Keep the timer as a small draggable pill, then open its illustrated panel when you want to change modes, adjust your durations or look back at completed sessions.
+
+<div align="center">
+  <img src="docs/images/compact.png" alt="Compact focus timer with progress ring and close button" width="210">
+  <p><sub>Compact view · click to expand</sub></p>
+  <img src="docs/images/expanded.png" alt="Expanded Pomodoro timer with illustrated background and controls" width="510">
+  <p><sub>Expanded view · click the timer or minus button to collapse</sub></p>
+</div>
+
+## Features
+
+- **Pomodoro sessions** with separate focus and break durations and automatic switching between them.
+- **Countdown mode** for a one-off timer with its own duration.
+- **A compact, draggable timer** that stays on top, with a circular indicator showing time remaining.
+- **Illustrated backgrounds** that rotate every minute with a smooth fade.
+- **Session history** that stores up to 100 completed periods and shows the five most recent.
+- **A completion bell** using the system sound when a period ends.
+- **Local settings and history** stored in `.little_pomodoro.json` in your home directory.
+
+The app has no built-in music or Spotify integration.
+
+## Download and run
+
+1. Open the [latest release](https://github.com/Tanish-Sarkar/Pomodoro/releases/latest) and download the package for your system.
+2. Extract the archive.
+3. Open the application inside.
+
+| Platform | Download | Run |
+| --- | --- | --- |
+| Windows x64 | `LittlePomodoro-windows-x64.zip` | Open `LittlePomodoro.exe`. |
+| macOS, Apple Silicon | `LittlePomodoro-macos-arm64.zip` | Open `LittlePomodoro.app`. |
+| Linux x64 | `LittlePomodoro-linux-x64.tar.gz` | Make `LittlePomodoro` executable if needed, then run it from your desktop or terminal. |
+
+On Linux, you can extract and launch the app with:
+
+```bash
+tar -xzf LittlePomodoro-linux-x64.tar.gz
+chmod +x LittlePomodoro
+./LittlePomodoro
+```
+
+The Linux build targets x86-64 and a desktop environment with X11 support. The compact window has a rectangular background on Linux and macOS.
+
+The current downloads are unsigned. Windows SmartScreen may show an **Unknown publisher** warning, and macOS may also ask for confirmation. Only proceed if you trust the release and its source. These are portable downloads and do not require Python to be installed.
+
+## Using the timer
+
+### Get started
+
+1. **Open the controls.** Click the compact timer to expand the panel. Drag the widget to move it.
+2. **Choose a mode.** Select **FOCUS** for Pomodoro or **TIMER** for a one-off countdown.
+3. **Start a session.** Select **START**. Use the same button to pause and **RESET** to return to the configured duration.
+4. **Return to the compact view.** Click the timer in the center or the minus button in the top-right corner. Click the **×** on the compact timer to quit.
+
+In Pomodoro mode, a completed focus period starts a break, and a completed break starts another focus period. The circular indicator shrinks as time runs out. Right-click the compact timer for quick start, pause and quit options.
+
+### Set your durations
+
+Click **SET** in the expanded panel. Enter whole minutes from 1 to 1,440 for focus, break and countdown, then click **SAVE SETTINGS**. Saving resets the current timer. Click **LOG** in the expanded panel to see recent completed periods.
+
+<div align="center">
+  <img src="docs/images/settings.png" alt="Settings panel for focus, break and timer durations" width="510">
+  <p><sub>Settings stay inside the timer panel</sub></p>
+</div>
+
+## Run from source
+
+The app uses Python 3.13 and Tkinter, which is included with many Python installations. On Linux, install your distribution's Tkinter package if it is missing. No third-party libraries are required to run the source.
+
+```bash
+git clone https://github.com/Tanish-Sarkar/Pomodoro.git
+cd Pomodoro
+python -m venv .venv
+```
+
+Activate the environment and run the app:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+python app.py
+```
+
+```bash
+# macOS or Linux
+source .venv/bin/activate
+python app.py
+```
+
+On Windows, `Pomodoro.bat` also opens a paused focus timer. The repository includes `pomodoro.cmd`, `podomoro.cmd` and `timer.cmd` launchers. To use `start pomodoro` or `start timer` from any Windows terminal, add the repository folder to your user PATH and open a new terminal. The command launchers start their selected countdown immediately.
+
+## Built with
+
+| Tool | Purpose |
+| --- | --- |
+| Python 3.13 | Application logic, timers and local JSON storage |
+| Tkinter / Tcl-Tk | Desktop window, controls and drawing |
+| PyInstaller 6.17 | Packaging standalone applications for each platform |
+| GitHub Actions | Building platform-specific downloads and publishing releases |
+
+The illustrated assets are bundled with the application. Python's standard library is sufficient at runtime when running from source. PyInstaller is a build dependency.
+
+### Build a package
+
+Install PyInstaller in your environment and run the build on the target operating system:
+
+```bash
+python -m pip install pyinstaller==6.17.0
+python -m PyInstaller --noconfirm --clean --windowed --name LittlePomodoro --add-data "assets:assets" app.py
+```
+
+The output is placed in `dist`. The [build workflow](.github/workflows/build.yml) creates the release archives on Windows, Linux and macOS. Successful workflow runs also provide downloadable build artifacts in the Actions tab.
